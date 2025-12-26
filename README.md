@@ -1,4 +1,4 @@
-# ❄️ Lumi (lumi-ca)
+❄️ Lumi (lumi-ca)
 
 **Find your vibe in Canada.** Lumi is a visual search tool that helps you find the clothes and skincare you see on social media, but only from stores that ship to Canada without the massive fees.
 
