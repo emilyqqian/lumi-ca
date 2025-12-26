@@ -1,10 +1,10 @@
-❄️ Lumi (lumi-ca)
+# ❄️ Lumi (lumi-ca)
 
 **Find your vibe in Canada.** Lumi is a visual search tool that helps you find the clothes and skincare you see on social media, but only from stores that ship to Canada without the massive fees.
 
 ---
 
-## ✨ The Project
+## The Project
 Lumi is built for the "duty-free" lifestyle. It takes inspiration from Pinterest or Instagram and finds matching products from trustworthy brands like **Aritzia, Zara, Garage, and Sephora Canada.**
 
 ### Features
@@ -14,7 +14,7 @@ Lumi is built for the "duty-free" lifestyle. It takes inspiration from Pinterest
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Phase 1: Basics (Current)
 * HTML, CSS, and Vanilla JavaScript.
