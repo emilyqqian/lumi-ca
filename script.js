@@ -12,6 +12,8 @@ imageInput.addEventListener('change', function() {
         reader.onload = function(e) {
             imagePreview.src = e.target.result;
             imagePreview.style.display = 'block'; // Show the image
+
+            document.querySelector('.upload-content').style.display = 'none';
         };
         
         reader.readAsDataURL(file);
