@@ -30,8 +30,14 @@ searchBtn.addEventListener('click', function() {
             "zara.com/ca", 
             "simons.ca", 
             "thebay.com", 
+            "ssense.com", 
+            "garageclothing.com",
             "sephora.ca", 
-            "garageclothing.com"
+            "shoppersdrugmart.ca",
+            "lululemon.com", 
+            "nike.ca", 
+            "adidas.ca",
+            "indigo.ca"
         ];
 
         // 3. Build the Google Search URL that filters for these sites
