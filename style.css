@@ -6,10 +6,13 @@ body {
     background-color: #F8F9FA;
     /* Soft off-white */
     display: flex;
-    flex-direction: column; /* Allows content to stack vertically */
+    flex-direction: column;
+    /* Allows content to stack vertically */
     align-items: center;
-    padding: 50px 20px; /* Adds space at the top and bottom */
-    min-height: 100vh; /* Ensures the page is at least as tall as the screen */
+    padding: 50px 30px;
+    /* Adds space at the top and bottom */
+    min-height: 100vh;
+    /* Ensures the page is at least as tall as the screen */
     margin: 0;
 }
 
@@ -25,19 +28,49 @@ body {
 }
 
 h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 48px;
-    font-weight: 700;
-    color: #1A1A1A;
-    letter-spacing: -1px;
+    font-family: 'Playfair Display', serif; /* This is the "Vogue" style font */
+    font-size: 52px;          /* Makes it big and bold */
+    font-weight: 700;         /* Extra thick */
+    letter-spacing: -2px;     /* Tighter letters = high-end logo look */
+    margin: 0 auto 5px auto; /* Centers the small box */
+    color: #1A1A1A;           /* Deep black */
+    text-transform: none;     /* Keep it exactly as you typed it */
+
+    transition: opacity 0.3s ease; /* Made the fade a bit slower/smoother */
+    cursor: default;
+    width: fit-content; /* This is the fix! It shrinks the hover area */
+}
+
+h1:hover {
+    opacity: 0.7; /* Lightly fades out when you mouse over it */
 }
 
 p {
-    font-size: 15px;         /* Not too big, not too small */
-    color: #555555;         /* A softer black/dark grey */
-    letter-spacing: 0.5px;  /* Tiny bit of breathing room between letters */
-    line-height: 1.6;       /* Space between lines of text */
-    margin: 0;              /* Reset margins so we can control them manually */
+    font-size: 15px;
+    /* Not too big, not too small */
+    color: #555555;
+    /* A softer black/dark grey */
+    letter-spacing: 0.5px;
+    /* Tiny bit of breathing room between letters */
+    line-height: 1.6;
+    /* Space between lines of text */
+    margin: 0;
+    /* Reset margins so we can control them manually */
+}
+
+/* Specific style for the subtitle under 'Lumi' */
+.subtitle {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: 300; /* Makes it look thinner and more elegant */
+    color: #888;
+}
+
+/* Specific style for product names in the cards */
+.product-name {
+    font-weight: 500;
+    color: #1A1A1A; /* Keeps product names bold and black */
+    margin-top: 5px;
 }
 
 /* Style the Search Button */
@@ -122,12 +155,16 @@ p {
 .results-grid {
     display: grid;
     /* This creates 4 columns that won't exceed 250px each */
-    grid-template-columns: repeat(4, minmax(100px, 350px)); 
-    gap: 30px;
-    margin: 50px auto; /* Centering the grid under your Lumi box */
-    width: 95%;        /* Allows it to be wider than the search box */
-    max-width: 1500px; /* Limits how wide the row of 4 can get on big screens */
-    justify-content: center; /* Centers the cards within the grid area */
+    grid-template-columns: repeat(4, minmax(100px, 350px));
+    gap: 20px;
+    margin: 50px auto;
+    /* Centering the grid under your Lumi box */
+    width: 95%;
+    /* Allows it to be wider than the search box */
+    max-width: 1500px;
+    /* Limits how wide the row of 4 can get on big screens */
+    justify-content: center;
+    /* Centers the cards within the grid area */
 }
 
 /* The Individual Card */
@@ -148,9 +185,11 @@ p {
 .product-image-placeholder {
 
     width: 100%;
-    aspect-ratio: 3 / 4; /* Keeps the classic fashion portrait shape */
+    aspect-ratio: 3 / 4;
+    /* Keeps the classic fashion portrait shape */
     background-color: #F9F9F9;
-    border-bottom: 1px solid #EEE; /* Only a line at the bottom of the photo */
+    border-bottom: 1px solid #EEE;
+    /* Only a line at the bottom of the photo */
 }
 
 /* Text inside the card */
@@ -179,4 +218,21 @@ p {
     font-weight: 600;
     color: #1A1A1A;
     margin-top: 8px;
+}
+
+/* The actual spinner circle */
+.spinner {
+    display: none; /* Hidden by default */
+    width: 20px;
+    height: 20px;
+    border: 2px solid #EEE;
+    border-top: 2px solid #1A1A1A; /* The moving part */
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 10px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

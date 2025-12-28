@@ -22,31 +22,42 @@ imageInput.addEventListener('change', function() {
 
 // search button logic
 searchBtn.addEventListener('click', function() {
-    // Ask the user what they are looking for (since we don't have the AI brain yet)
-    const item = prompt("What is in this photo? (e.g. 'beige blazer')");
+    // 1. Change button text immediately to show Lumi is "thinking"
+    searchBtn.innerText = "Searching...";
+    
+    // 2. Use a tiny delay (500ms) so the user actually sees the "Searching..." state
+    setTimeout(() => {
+        const item = prompt("What is in this photo? (e.g. 'beige blazer')");
 
-    if (item && item.trim() !== "") {
-        // the Canadian brands
-        const stores = [
-            "aritzia.com", 
-            "zara.com/ca", 
-            "simons.ca", 
-            "thebay.com", 
-            "ssense.com", 
-            "garageclothing.com",
-            "sephora.ca", 
-            "shoppersdrugmart.ca",
-            "lululemon.com", 
-            "nike.ca", 
-            "adidas.ca",
-            "indigo.ca"
-        ];
+        if (item && item.trim() !== "") {
+            const stores = [
+                "aritzia.com", "zara.com/ca", "simons.ca", "thebay.com", 
+                "ssense.com", "garageclothing.com", "sephora.ca", 
+                "shoppersdrugmart.ca", "lululemon.com", "nike.ca", 
+                "adidas.ca", "indigo.ca"
+            ];
 
-        // 3. Build the Google Search URL that filters for these sites
-        const siteFilter = stores.map(s => `site:${s}`).join(" OR ");
-        const finalUrl = `https://www.google.com/search?q=${encodeURIComponent(item)} ${siteFilter}`;
+            const siteFilter = stores.map(s => `site:${s}`).join(" OR ");
+            const finalUrl = `https://www.google.com/search?q=${encodeURIComponent(item)} ${siteFilter}`;
 
-        // 4. Open it in a new tab!
-        window.open(finalUrl, '_blank');
-    }
+            // Add the new card to your grid locally
+            const grid = document.getElementById('resultsGrid');
+            const newCard = `
+                <div class="product-card">
+                    <div class="product-image-placeholder"></div>
+                    <div class="product-info">
+                        <span class="brand-name">Lumi Search</span>
+                        <p class="product-name">${item}</p>
+                        <p class="product-price">Finding best price...</p>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML = newCard + grid.innerHTML; // Adds new search to the front of the grid
+
+            window.open(finalUrl, '_blank');
+        }
+
+        // 3. Reset the button text back to original after the prompt is done
+        searchBtn.innerText = "Search Canada";
+    }, 500); 
 });
