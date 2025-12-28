@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Lumi | Find Your Vibe</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <h1>Lumi</h1>
         <p>Find your aesthetic in Canada.</p>
-        
+
         <div class="upload-container" id="dropZone">
             <div class="upload-content">
                 <span class="upload-icon">☁️</span>
@@ -21,7 +23,19 @@
 
         <button id="searchBtn">Search Canada</button>
     </div>
-    
+
+    <div id="resultsGrid" class="results-grid">
+        <div class="product-card">
+            <div class="product-image-placeholder"></div>
+            <div class="product-info">
+                <span class="brand-name">Aritzia</span>
+                <p class="product-name">Super Puff™ Vest</p>
+                <p class="product-price">$198.00</p>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
+
 </html>
