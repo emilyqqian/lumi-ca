@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
 /* The "Lumi" Aesthetic */
 body {
     font-family: 'Inter', -apple-system, sans-serif;
@@ -23,9 +25,19 @@ body {
 }
 
 h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
     font-weight: 700;
     color: #1A1A1A;
     letter-spacing: -1px;
+}
+
+p {
+    font-size: 15px;         /* Not too big, not too small */
+    color: #555555;         /* A softer black/dark grey */
+    letter-spacing: 0.5px;  /* Tiny bit of breathing room between letters */
+    line-height: 1.6;       /* Space between lines of text */
+    margin: 0;              /* Reset margins so we can control them manually */
 }
 
 /* Style the Search Button */
@@ -108,17 +120,14 @@ h1 {
 
 /* The Grid Layout */
 .results-grid {
-
     display: grid;
-    /* 4 columns, max 250px each */
-    grid-template-columns: repeat(4, minmax(100px, 250px)); 
-    gap: 20px;
-    margin-top: 50px;
-    margin-left: 20px;      /* Forces it to the left */
-    margin-right: auto;  /* Pushes all empty space to the right */
-    width: 100%;
-    justify-content: start; /* Ensures items start from the left */
-    padding-left: 20px;     /* Small gap so it's not touching the screen edge */
+    /* This creates 4 columns that won't exceed 250px each */
+    grid-template-columns: repeat(4, minmax(100px, 350px)); 
+    gap: 30px;
+    margin: 50px auto; /* Centering the grid under your Lumi box */
+    width: 95%;        /* Allows it to be wider than the search box */
+    max-width: 1500px; /* Limits how wide the row of 4 can get on big screens */
+    justify-content: center; /* Centers the cards within the grid area */
 }
 
 /* The Individual Card */
@@ -137,11 +146,11 @@ h1 {
 
 /* Placeholder for the product image */
 .product-image-placeholder {
+
     width: 100%;
-    aspect-ratio: 3 / 4;
-    background-color: #FDFDFD; /* Slightly off-white */
-    border: 1px solid #F0F0F0; /* Very faint inner border */
-    margin-bottom: 10px;
+    aspect-ratio: 3 / 4; /* Keeps the classic fashion portrait shape */
+    background-color: #F9F9F9;
+    border-bottom: 1px solid #EEE; /* Only a line at the bottom of the photo */
 }
 
 /* Text inside the card */
