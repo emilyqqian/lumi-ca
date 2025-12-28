@@ -1,0 +1,25 @@
+{
+  "name": "lumi-ca",
+  "version": "1.0.0",
+  "description": "**Find your vibe in Canada.** Lumi is a visual search tool that helps you find the clothes and skincare you see on social media, but only from stores that ship to Canada without the massive fees.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emilyqqian/lumi-ca.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/emilyqqian/lumi-ca/issues"
+  },
+  "homepage": "https://github.com/emilyqqian/lumi-ca#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1"
+  }
+}
