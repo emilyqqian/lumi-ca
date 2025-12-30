@@ -1,18 +1,56 @@
 const express = require('express');
 const cors = require('cors');
+const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fetch(...args)); // Helper for manual requests
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 
-const PORT = 3000;
+app.post('/analyze-image', async (req, res) => {
+    try {
+        const { imageBase64 } = req.body;
+        const apiKey = process.env.GEMINI_API_KEY;
 
-// This is your first real "API Endpoint"
-app.get('/test', (req, res) => {
-    res.json({ message: "Lumi Backend is Online!" });
+        // This is the direct "Front Door" to Gemini 1.5 Flash
+        const url = `https://generativelanguage.googleapis.com/v1/models/gemini-3-flash:generateContent?key=${apiKey}`;
+
+        const payload = {
+            contents: [{
+                parts: [
+                    { text: "Identify the main clothing item: color, material, and name. Max 4 words (e.g. Grey wool coat)." },
+                    { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }
+                ]
+            }]
+        };
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            throw new Error(data.error.message);
+        }
+        
+        // ADD THIS CHECK: Make sure Gemini actually sent a candidate back
+        if (!data.candidates || data.candidates.length === 0) {
+            throw new Error("Gemini couldn't identify anything in this image.");
+        }
+
+        const aiText = data.candidates[0].content.parts[0].text.trim();
+        console.log("Lumi saw:", aiText);
+        res.json({ description: aiText });
+
+    } catch (error) {
+        console.error("Lumi Error:", error.message);
+        res.status(500).json({ error: error.message });
+    }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+app.listen(3000, () => {
+    console.log('🚀 Lumi is standing by on port 3000');
 });

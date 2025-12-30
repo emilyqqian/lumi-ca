@@ -20,44 +20,63 @@ imageInput.addEventListener('change', function() {
     }
 });
 
-// search button logic
-searchBtn.addEventListener('click', function() {
-    // 1. Change button text immediately to show Lumi is "thinking"
-    searchBtn.innerText = "Searching...";
+searchBtn.addEventListener('click', async () => {
+    // 1. Using your constant: imageInput
+    const file = imageInput.files[0]; 
+    if (!file) {
+        alert("Please upload an image first!");
+        return;
+    }
+
+    // 2. Visual feedback
+    searchBtn.innerText = "Lumi is analyzing...";
+    searchBtn.disabled = true;
+
+    // 3. Convert image to Base64
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
     
-    // 2. Use a tiny delay (500ms) so the user actually sees the "Searching..." state
-    setTimeout(() => {
-        const item = prompt("What is in this photo? (e.g. 'beige blazer')");
+    reader.onloadend = async () => {
+        const base64Data = reader.result.split(',')[1];
 
-        if (item && item.trim() !== "") {
-            const stores = [
-                "aritzia.com", "zara.com/ca", "simons.ca", "thebay.com", 
-                "ssense.com", "garageclothing.com", "sephora.ca", 
-                "shoppersdrugmart.ca", "lululemon.com", "nike.ca", 
-                "adidas.ca", "indigo.ca"
-            ];
+        try {
+            // 4. Send to your Local Server
+            const response = await fetch('http://localhost:3000/analyze-image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ imageBase64: base64Data })
+            });
 
-            const siteFilter = stores.map(s => `site:${s}`).join(" OR ");
-            const finalUrl = `https://www.google.com/search?q=${encodeURIComponent(item)} ${siteFilter}`;
+            if (!response.ok) throw new Error("Backend failed");
 
-            // Add the new card to your grid locally
+            const data = await response.json();
+            const aiDescription = data.description; 
+
+            // 5. Update your grid (Make sure your grid ID is 'resultsGrid')
             const grid = document.getElementById('resultsGrid');
-            const newCard = `
-                <div class="product-card">
-                    <div class="product-image-placeholder"></div>
-                    <div class="product-info">
-                        <span class="brand-name">Lumi Search</span>
-                        <p class="product-name">${item}</p>
-                        <p class="product-price">Finding best price...</p>
+            if (grid) {
+                const newCard = `
+                    <div class="product-card">
+                        <div class="product-image-placeholder"></div>
+                        <div class="product-info">
+                            <span class="brand-name">Lumi AI</span>
+                            <p class="product-name">${aiDescription}</p>
+                            <p class="product-price">Scanning Canadian Stores...</p>
+                        </div>
                     </div>
-                </div>
-            `;
-            grid.innerHTML = newCard + grid.innerHTML; // Adds new search to the front of the grid
+                `;
+                grid.innerHTML = newCard + grid.innerHTML;
+            }
 
-            window.open(finalUrl, '_blank');
+            console.log("Success! Gemini sees:", aiDescription);
+
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Something went wrong with the AI analysis. Check your terminal!");
+        } finally {
+            // 6. Reset button
+            searchBtn.innerText = "Search Canada";
+            searchBtn.disabled = false;
         }
-
-        // 3. Reset the button text back to original after the prompt is done
-        searchBtn.innerText = "Search Canada";
-    }, 500); 
+    };
 });
