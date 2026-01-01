@@ -4,6 +4,7 @@ const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fet
 require('dotenv').config();
 
 const app = express();
+
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
@@ -13,8 +14,8 @@ app.post('/analyze-image', async (req, res) => {
         const apiKey = process.env.GEMINI_API_KEY;
 
         // This is the direct "Front Door" to Gemini 1.5 Flash
-        const url = `https://generativelanguage.googleapis.com/v1/models/gemini-3-flash:generateContent?key=${apiKey}`;
-
+        // This is the winner based on your diagnostic list!
+        const url = `https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
         const payload = {
             contents: [{
                 parts: [
