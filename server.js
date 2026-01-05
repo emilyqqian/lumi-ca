@@ -19,7 +19,7 @@ app.post('/analyze-image', async (req, res) => {
         const payload = {
             contents: [{
                 parts: [
-                    { text: "Identify the main clothing item: color, material, and name. Max 4 words (e.g. Grey wool coat)." },
+                    { text: "Describe this fashion item in extreme detail for a search engine. Include the exact color shade, fabric texture, fit (e.g., oversized, slim), silhouette, and any distinguishing features like stitching, hardware, or patterns. Write this as a single, dense paragraph without using bullet points." },
                     { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }
                 ]
             }]
