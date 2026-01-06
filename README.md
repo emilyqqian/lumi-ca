@@ -28,7 +28,7 @@ Lumi is built for the "duty-free" lifestyle. It takes inspiration from Pinterest
 * React.
 * Focus: Turning Lumi into a fast, professional web app.
 
----
+--- 
 
 ## 🚀 How to Run Locally
 1. **Clone the repo:**
